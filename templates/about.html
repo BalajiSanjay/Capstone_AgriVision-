@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}About - AgriVision{% endblock %}
+{% block content %}
+  <section class="page-intro">
+    <h1>About AgriVision</h1>
+    <ul>
+      <li>AgriVision uses a deep learning model based on MobileNetV2 to analyze leaf photos and predict possible diseases in supported crops.</li>
+      <li>It is built with Python and Flask, with image uploads, model predictions, user accounts and admin tools in one application.</li>
+      <li>The project explores how computer vision and machine learning can support agriculture.</li>
+      <li>It was made to give farmers and gardeners a simple way to upload a leaf photo and get a quick prediction.</li>
+    </ul>
+    <div class="badges">
+      <span class="badge">AI-powered detection</span>
+      <span class="badge">MobileNetV2</span>
+      <span class="badge">22 classes</span>
+    </div>
+  </section>
+
+  <section class="feature-cards">
+    <div class="card">
+      <h2>Supported Crops</h2>
+      <ul>
+        <li>Cashew - Anthracnose, Gumosis, Healthy, Leaf Miner and Red Rust</li>
+        <li>Cassava - Bacterial Blight, Brown Spot, Green Mite, Healthy and Mosaic</li>
+        <li>Maize - Fall Armyworm, Grasshopper, Healthy, Leaf Beetle, Leaf Blight, Leaf Spot and Streak Virus</li>
+        <li>Tomato - Healthy, Leaf Blight, Leaf Curl, Septoria Leaf Spot and Verticillium Wilt</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>How It Works</h2>
+      <ul>
+        <li>Upload a crop leaf photo.</li>
+        <li>AgriVision checks the photo, then analyzes it with MobileNetV2 and its trained classifier.</li>
+        <li>Review the predicted crop condition, confidence score and basic care suggestions.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Important Note</h2>
+      <ul>
+        <li>Predictions are a starting point for identifying possible crop diseases, not a substitute for professional agricultural diagnosis.</li>
+        <li>Check with an agriculture professional before deciding on treatment or using pesticides.</li>
+        <li>Uploaded photos are stored in this app's folder on the server. They are not sent to any outside API.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="timeline">
+    <div class="tl-item">
+      <div class="tl-card">
+        <h3>Dataset Preparation</h3>
+        <p>Leaf images were organized into 22 healthy, pest and disease categories.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-card">
+        <h3>Model Development</h3>
+        <p>MobileNetV2 provides image features for a custom classifier trained with TensorFlow and Keras.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-card">
+        <h3>Web Application</h3>
+        <p>The Flask app brings together image checks, crop predictions, user sign-in and admin tools.</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

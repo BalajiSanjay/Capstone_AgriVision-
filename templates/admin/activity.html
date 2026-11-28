@@ -1,0 +1,46 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Activity · Admin{% endblock %}
+{% block page_heading %}My Activity{% endblock %}
+{% block content %}
+  <p class="muted">A record of actions taken from this admin account.</p>
+
+  <div class="admin-panel">
+    {% if activities.items %}
+    <table class="simple-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Action</th>
+          <th>Details</th>
+          <th>Date & Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in activities.items %}
+        <tr>
+          <td>{{ (activities.page - 1) * activities.per_page + loop.index }}</td>
+          <td>{{ item.action }}</td>
+          <td>{{ item.details or '-' }}</td>
+          <td>{{ item.created_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if activities.pages > 1 %}
+    <div class="pager">
+      {% if activities.has_prev %}
+        <a href="{{ url_for('admin.activity', page=activities.prev_num) }}">&laquo; Prev</a>
+      {% endif %}
+      <span>Page {{ activities.page }} of {{ activities.pages }}</span>
+      {% if activities.has_next %}
+        <a href="{{ url_for('admin.activity', page=activities.next_num) }}">Next &raquo;</a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+      <p class="muted">Nothing recorded yet. Adding or editing users will show up here.</p>
+    {% endif %}
+  </div>
+{% endblock %}

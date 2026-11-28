@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Login - AgriVision{% endblock %}
+{% block content %}
+  <section class="auth-wrap">
+    <div class="auth-card">
+      <h2>Login</h2>
+      <p class="muted">Ask an admin to set up an account for you. You'll need to sign in before uploading a photo.</p>
+
+      <form method="POST" class="auth-form">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="email@example.com" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit" class="btn full-width">Login</button>
+      </form>
+
+      <p class="auth-note">You can browse Home and About without signing in.</p>
+    </div>
+  </section>
+{% endblock %}

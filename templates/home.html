@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Home - AgriVision{% endblock %}
+{% block content %}
+  <section class="page-intro">
+    <h1>Crop Pest Detection</h1>
+    <p>Upload a clear crop leaf photo to get a quick prediction for one of the supported crop conditions.</p>
+    <div class="badges">
+      <span class="badge">22 classes</span>
+      <span class="badge">MobileNetV2</span>
+      <span class="badge">Flask app</span>
+    </div>
+    <div class="cta cta-gap">
+      {% if current_user %}
+        <a class="btn" href="{{ url_for('predict.predict') }}">Go to Predict</a>
+      {% else %}
+        <a class="btn" href="{{ url_for('auth.login') }}">Sign in to Predict</a>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="feature-cards">
+    <div class="card">
+      <h2>How It Works</h2>
+      <ol>
+        <li>Take a clear photo of the crop leaf.</li>
+        <li>Sign in and upload it on the Predict page.</li>
+        <li>Review the prediction and suggested care steps.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>About the Model</h2>
+      <ul>
+        <li>MobileNetV2 extracts features from the image.</li>
+        <li>A custom classifier sorts the image into one of 22 classes.</li>
+        <li>Images are resized to 224 × 224 pixels for analysis.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Supported Crops</h2>
+      <ul>
+        <li>Cashew</li>
+        <li>Cassava</li>
+        <li>Maize</li>
+        <li>Tomato</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="step">
+      <span class="step-index">1</span>
+      <div>
+        <h3>Take a Photo</h3>
+        <p>Choose a clear leaf photo, preferably taken in daylight.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-index">2</span>
+      <div>
+        <h3>Upload It</h3>
+        <p>Open the Predict page and select your image.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-index">3</span>
+      <div>
+        <h3>Check the Result</h3>
+        <p>View the predicted class, confidence and suggested next steps.</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

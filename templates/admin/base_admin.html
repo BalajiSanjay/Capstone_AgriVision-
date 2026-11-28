@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin - AgriVision{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a class="brand" href="{{ url_for('admin.dashboard') }}">AgriVision Admin</a>
+      <nav>
+        <a href="{{ url_for('admin.dashboard') }}" class="{% if request.endpoint == 'admin.dashboard' %}active{% endif %}">Dashboard</a>
+        <a href="{{ url_for('admin.users') }}" class="{% if request.endpoint in ['admin.users', 'admin.add_user', 'admin.edit_user'] %}active{% endif %}">Users</a>
+        <a href="{{ url_for('admin.activity') }}" class="{% if request.endpoint == 'admin.activity' %}active{% endif %}">Activity</a>
+        <a href="{{ url_for('main.home') }}">Back to site</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+      </nav>
+      <div class="admin-side-foot">
+        <small>Logged in as</small>
+        <strong>{{ current_user.full_name if current_user else 'Admin' }}</strong>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <h1>{% block page_heading %}Admin{% endblock %}</h1>
+      </header>
+
+      <div class="admin-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>

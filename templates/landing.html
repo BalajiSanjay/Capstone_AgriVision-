@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}AgriVision - Crop Pest Detection{% endblock %}
+{% block body_class %}landing-page{% endblock %}
+{% block main_class %}{% endblock %}
+
+{% block content %}
+{# top banner with field photo #}
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">AgriVision</h1>
+    <h2 class="hero-sub">Check a crop leaf for possible disease</h2>
+    <p class="hero-desc">
+      Upload a clear leaf photo and AgriVision will look for possible pest or
+      disease damage in cashew, cassava, maize or tomato. You'll also get basic care suggestions.
+    </p>
+    <p class="hero-btns">
+      {% if current_user %}
+        <a class="btn btn-cream" href="{{ url_for('predict.predict') }}">Open Predict</a>
+      {% else %}
+        <a class="btn btn-cream" href="{{ url_for('auth.login') }}">Login to Predict</a>
+      {% endif %}
+      <a class="btn btn-ghost-light" href="{{ url_for('main.about') }}">About AgriVision</a>
+    </p>
+  </div>
+</section>
+
+<section class="section white-sec">
+  <div class="container">
+    <h2>How it works</h2>
+    <p class="muted-line">Getting started is simple</p>
+    <div class="three-cols">
+      <div class="col-box">
+        <b>1. Capture</b>
+        <p>Take a clear photo of the affected leaf, preferably in daylight.</p>
+      </div>
+      <div class="col-box">
+        <b>2. Upload</b>
+        <p>Sign in, then upload a PNG, JPG or WebP image on the Predict page.</p>
+      </div>
+      <div class="col-box">
+        <b>3. Check result</b>
+        <p>Review the prediction, confidence score and suggested care steps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark-sec">
+  <div class="container two-cols">
+    <div>
+      <h2>Crops AgriVision Supports</h2>
+      <p>
+        The model recognizes 22 classes using MobileNetV2 and a custom classifier.
+        Treat the result as a first check, and ask an agricultural professional before treating a crop.
+      </p>
+    </div>
+    <ul class="simple-list">
+      <li>Cashew</li>
+      <li>Cassava</li>
+      <li>Maize</li>
+      <li>Tomato</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section soft-sec center-text">
+  <div class="container">
+    <h2>Ready to check a leaf photo?</h2>
+    <p class="muted-line">Ask an admin to set up an account, then head to Predict.</p>
+    {% if current_user %}
+      <a class="btn" href="{{ url_for('predict.predict') }}">Go to Predict</a>
+    {% else %}
+      <a class="btn" href="{{ url_for('auth.login') }}">Login</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

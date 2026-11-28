@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Predict - AgriVision{% endblock %}
+{% block content %}
+  <section class="page-intro">
+    <h1>Check a Leaf Photo</h1>
+    <p>Upload a clear photo of a crop leaf to get a prediction.</p>
+  </section>
+
+  <form class="upload" method="POST" enctype="multipart/form-data">
+    <label class="file-label" for="leaf-file">Leaf image</label>
+    <input id="leaf-file" type="file" name="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" required>
+    <button class="btn" type="submit">Predict</button>
+  </form>
+
+  {% if error_code %}
+    {% set error_messages = {
+      'no_file': 'No image selected. Choose a leaf photo and try again.',
+      'bad_format': 'Unsupported file type. Please use PNG, JPG, JPEG or WebP.',
+      'invalid_image': "That file doesn't look like a valid image.",
+      'too_small': 'The image is too small. Please upload a larger, clearer photo.',
+      'blurry': 'The photo looks blurry. Please upload a sharper image.',
+      'low_quality': 'The image quality is low. Try a photo with better lighting.'
+    } %}
+    <div class="upload-error">
+      <strong>Error:</strong> {{ error_messages.get(error_code, error_messages['invalid_image']) }}
+    </div>
+  {% endif %}
+
+  {% if filename %}
+    <section class="results">
+      <div class="preview">
+        <img src="{{ url_for('main.uploaded_file', filename=filename) }}" alt="uploaded leaf">
+      </div>
+      <div class="prediction">
+        {% if display_advice %}
+          <div class="pesticide-highlight">
+            <h2>{{ pesticide_heading }}</h2>
+            <p class="pesticide-name">{{ display_advice.pesticide }}</p>
+          </div>
+        {% endif %}
+
+        <h2>Prediction</h2>
+        <p><b>Predicted class:</b> {{ pred_class }}</p>
+        {% if show_confidence %}
+          <p><b>Confidence:</b> {{ confidence }}</p>
+        {% endif %}
+
+        <p class="result-again">
+          <a class="btn" href="{{ url_for('predict.predict') }}">Try another image</a>
+        </p>
+
+        {% if advice %}
+          <div class="advice">
+            <p><span class="badge">{{ advice.category|capitalize }}</span></p>
+            <div class="advice-panels">
+              <div class="panel">
+                <h3>Suggested Treatments</h3>
+                <ul>
+                  {% for t in advice.treatments %}
+                    <li>{{ t }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+              <div class="panel">
+                <h3>Care steps</h3>
+                <ul>
+                  {% for s in advice.care_steps %}
+                    <li>{{ s }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

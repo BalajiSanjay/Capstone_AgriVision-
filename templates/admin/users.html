@@ -1,0 +1,53 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Users · Admin{% endblock %}
+{% block page_heading %}Manage Users{% endblock %}
+{% block content %}
+  <div class="panel-head" style="margin-bottom: 16px;">
+    <p class="muted">These users can sign in and use the crop prediction feature.</p>
+    <a class="btn" href="{{ url_for('admin.add_user') }}"  style="color: #fff;">+ Add User</a>
+  </div>
+
+  {% if users %}
+  <div class="admin-panel">
+    <table class="simple-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ u.full_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>
+            {% if u.is_active %}
+              <span class="status ok">Active</span>
+            {% else %}
+              <span class="status off">Disabled</span>
+            {% endif %}
+          </td>
+          <td>{{ u.created_at.strftime('%d %b %Y') }}</td>
+          <td class="row-actions">
+            <a href="{{ url_for('admin.edit_user', user_id=u.id) }}">Edit</a>
+            <form method="POST" action="{{ url_for('admin.delete_user', user_id=u.id) }}" style="display:inline;" onsubmit="return confirm('Delete this user?');">
+              <button type="submit" class="link-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="admin-panel">
+      <p>No users yet. Click <strong>Add User</strong> to create the first account.</p>
+    </div>
+  {% endif %}
+{% endblock %}
