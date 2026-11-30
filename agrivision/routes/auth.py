@@ -1,7 +1,7 @@
 # login / logout
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 
-from agrivision.auth import get_logged_in_user, log_admin_action
+from agrivision.auth import get_logged_in_user, log_activity
 from agrivision.models import User
 
 auth_bp = Blueprint("auth", __name__)
@@ -33,8 +33,9 @@ def login():
         session["user_role"] = user.role
         session["user_name"] = user.full_name
 
+        log_activity(user.id, "Login", f"{user.full_name} ({user.email}) logged in")
+
         if user.is_admin():
-            log_admin_action(user.id, "Login", "admin logged in")
             return redirect(url_for("admin.dashboard"))
 
         # optional ?next= from login_required
@@ -49,8 +50,8 @@ def login():
 @auth_bp.route("/logout")
 def logout():
     user = get_logged_in_user()
-    if user and user.is_admin():
-        log_admin_action(user.id, "Logout", "admin logged out")
+    if user:
+        log_activity(user.id, "Logout", f"{user.full_name} ({user.email}) logged out")
 
     session.pop("user_id", None)
     session.pop("user_role", None)
