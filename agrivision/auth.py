@@ -39,9 +39,8 @@ def admin_required(view_func):
     return wrapper
 
 
-def log_admin_action(admin_id, action, details=None):
-    # simple activity log (add/edit/delete etc)
-    row = AdminActivity(admin_id=admin_id, action=action, details=details)
+def log_activity(actor_id, action, details=None):
+    row = AdminActivity(admin_id=actor_id, action=action, details=details)
     db.session.add(row)
     db.session.commit()
 
@@ -61,5 +60,36 @@ def ensure_admin_exists():
     )
     admin.set_password("Admin@123")
     db.session.add(admin)
+
+    dummy_users = [
+        {
+            "full_name": "Sanjay",
+            "email": "marganasanjay@gmail.com",
+            "password": "Sanjay@123"
+        },
+         {
+                    "full_name": "Dr. Kafi Rahman",
+                    "email": "drkafirahman@gmail.com",
+                    "password": "Drkafi@123"
+                }
+    ]
+    for user_data in dummy_users:
+
+        existing_user = User.query.filter_by(
+            email=user_data["email"]
+        ).first()
+
+        if existing_user:
+            continue
+
+        user = User(
+            full_name=user_data["full_name"],
+            email=user_data["email"],
+            role="user",
+            is_active=True,
+        )
+
+        user.set_password(user_data["password"])
+        db.session.add(user)
     db.session.commit()
-    print("default admin ready -> admin@gmail.com / Admin@123")
+    print("default admin and users  ready -> admin@gmail.com / Admin@123")
