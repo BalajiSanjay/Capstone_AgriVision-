@@ -1,7 +1,7 @@
 # admin routes - users list + activity log
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 
-from agrivision.auth import admin_required, get_logged_in_user, log_admin_action
+from agrivision.auth import admin_required, get_logged_in_user, log_activity
 from agrivision.extensions import db
 from agrivision.models import AdminActivity, User
 
@@ -70,7 +70,7 @@ def add_user():
         db.session.add(new_user)
         db.session.commit()
 
-        log_admin_action(admin.id, "Add User", f"added {email}")
+        log_activity(admin.id, "Add User", f"added {email}")
         flash(f"User {name} created.", "success")
         return redirect(url_for("admin.users"))
 
@@ -117,7 +117,7 @@ def edit_user(user_id):
 
         db.session.commit()
         admin = get_logged_in_user()
-        log_admin_action(admin.id, "Edit User", f"updated {email}")
+        log_activity(admin.id, "Edit User", f"updated {email}")
         flash("User updated.", "success")
         return redirect(url_for("admin.users"))
 
@@ -137,7 +137,7 @@ def delete_user(user_id):
     db.session.commit()
 
     admin = get_logged_in_user()
-    log_admin_action(admin.id, "Delete User", f"removed {email}")
+    log_activity(admin.id, "Delete User", f"removed {email}")
     flash("User deleted.", "success")
     return redirect(url_for("admin.users"))
 
