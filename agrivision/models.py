@@ -38,4 +38,4 @@ class AdminActivity(db.Model):
     details = db.Column(db.String(255), nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    admin = db.relationship("User", backref="activities")
+    actor = db.relationship("User", foreign_keys=[admin_id])
