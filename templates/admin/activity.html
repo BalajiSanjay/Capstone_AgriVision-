@@ -1,8 +1,8 @@
 {% extends 'admin/base_admin.html' %}
 {% block title %}Activity · Admin{% endblock %}
-{% block page_heading %}My Activity{% endblock %}
+{% block page_heading %}Activity Log{% endblock %}
 {% block content %}
-  <p class="muted">A record of actions taken from this admin account.</p>
+  <p class="muted">Admin actions and user login/logout events.</p>
 
   <div class="admin-panel">
     {% if activities.items %}
@@ -10,6 +10,7 @@
       <thead>
         <tr>
           <th>#</th>
+          <th>Account</th>
           <th>Action</th>
           <th>Details</th>
           <th>Date & Time</th>
@@ -19,6 +20,7 @@
         {% for item in activities.items %}
         <tr>
           <td>{{ (activities.page - 1) * activities.per_page + loop.index }}</td>
+          <td>{% if item.actor %}{{ item.actor.full_name }} ({{ item.actor.email }}){% else %}Deleted account{% endif %}</td>
           <td>{{ item.action }}</td>
           <td>{{ item.details or '-' }}</td>
           <td>{{ item.created_at.strftime('%d %b %Y, %I:%M %p') }}</td>
